@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary, My Love!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  /* ===================================================================
+     CONFIG (things you'll actually want to edit are marked EDIT ME)
+     =================================================================== */
+  :root{
+    --wine-950:#2a0d14;
+    --wine-900:#3c121b;
+    --wine-800:#551821;
+    --wine-700:#7a2431;
+    --rose-500:#c96a78;
+    --rose-300:#e6a9b3;
+    --blush-100:#f6e2e2;
+    --cream:#fbf1ea;
+    --gold:#d8b06a;
+    --ink:#fdf3ee;
+    --shadow: 0 20px 50px rgba(20,4,8,.45);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Cormorant Garamond', serif;
+    color:var(--ink);
+    background: radial-gradient(120% 120% at 50% 0%, var(--wine-800) 0%, var(--wine-900) 45%, var(--wine-950) 100%);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .script{ font-family:'Alex Brush', cursive; }
+  .label-font{ font-family:'Marcellus', serif; letter-spacing:.14em; text-transform:uppercase; }
+
+  /* ---------- App shell ---------- */
+  #app{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+  }
+
+  .bg-photo{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(42,13,20,.6), rgba(42,13,20,.85)),
+      url('assets/herophoto.jpg') center 25%/cover no-repeat;
+    z-index:0;
+  }
+  .branch{
+    position:absolute; opacity:.35; stroke:var(--wine-950); z-index:0; pointer-events:none;
+  }
+
+  /* floating petals / hearts */
+  .petals{ position:absolute; inset:0; overflow:hidden; z-index:1; pointer-events:none; }
+  .petal{
+    position:absolute; top:-8%;
+    font-size:18px;
+    opacity:.55;
+    animation:fall linear infinite;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));
+  }
+  @keyframes fall{
+    0%{ transform:translateY(-10vh) translateX(0) rotate(0deg); }
+    100%{ transform:translateY(110vh) translateX(var(--drift,20px)) rotate(340deg); }
+  }
+
+  .screen{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:6vh 6vw;
+    z-index:2;
+    opacity:0; visibility:hidden;
+    transform:translateY(16px);
+    transition:opacity .6s ease, transform .6s ease, visibility 0s linear .6s;
+    text-align:center;
+  }
+  .screen.active{
+    opacity:1; visibility:visible; transform:translateY(0);
+    transition:opacity .6s ease, transform .6s ease, visibility 0s linear 0s;
+  }
+
+  h1.title{
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    margin:0 0 .3rem;
+    font-weight:400;
+    color:#fff;
+    text-shadow:0 4px 24px rgba(0,0,0,.35);
+  }
+  .subtitle{
+    font-family:'Marcellus', serif;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:clamp(.68rem, 1.1vw, .95rem);
+    color:var(--rose-300);
+    margin-bottom:2.4rem;
+  }
+
+  /* ---------- Landing ---------- */
+  .mascot{
+    width:132px; height:132px;
+    margin:1.6rem 0 1.2rem;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    animation:bob 3.2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .mascot svg{ width:100%; height:100%; }
+
+  .tap-btn{
+    background:none;border:none;cursor:pointer;
+    color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; gap:.5rem;
+    font-family:'Marcellus', serif;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.8rem;
+    opacity:.9;
+  }
+  .tap-btn .ring{
+    width:52px;height:52px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.55);
+    display:flex;align-items:center;justify-content:center;
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(255,255,255,.25);} 50%{ box-shadow:0 0 0 10px rgba(255,255,255,0);} }
+
+  /* ---------- Lock screen ---------- */
+  .lock-card{
+    background:rgba(246,226,226,.94);
+    color:var(--wine-950);
+    border-radius:28px;
+    padding:1.6rem 1.6rem 1.9rem;
+    width:min(92vw, 320px);
+    box-shadow:var(--shadow);
+  }
+  .lock-display{
+    display:flex; align-items:center; gap:.6rem;
+    background:linear-gradient(90deg, var(--wine-700), var(--rose-500));
+    border-radius:999px;
+    padding:.55rem .6rem .55rem 1.1rem;
+    margin-bottom:1.1rem;
+  }
+  .lock-display input{
+    flex:1;
+    background:none;border:none;outline:none;
+    color:#fff;
+    font-family:'Marcellus', serif;
+    font-size:1.15rem;
+    letter-spacing:.35em;
+  }
+  .lock-display input::placeholder{ color:rgba(255,255,255,.65); letter-spacing:.1em;}
+  .lock-go{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--wine-950);
+    color:#fff; border:none; cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;
+    flex-shrink:0;
+    transition:transform .15s ease;
+  }
+  .lock-go:active{ transform:scale(.9); }
+
+  .keypad{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:.6rem;
+    justify-items:center;
+  }
+  .heart-key{
+    position:relative;
+    width:64px; height:58px;
+    border:none; background:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff;
+    font-family:'Marcellus', serif;
+    font-size:1.05rem;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .heart-key svg{ position:absolute; inset:0; width:100%; height:100%; z-index:0; filter:drop-shadow(0 4px 6px rgba(122,36,49,.35)); transition:transform .12s ease; }
+  .heart-key span{ position:relative; z-index:1; transform:translateY(-3px); }
+  .heart-key:active svg{ transform:scale(.9); }
+  .heart-key.zero{ grid-column:2; }
+
+  .lock-hint{
+    margin-top:.4rem;
+    font-family:'Marcellus', serif;
+    font-size:.68rem;
+    letter-spacing:.08em;
+    color:var(--wine-700);
+    opacity:.75;
+  }
+  .shake{ animation:shake .45s ease; }
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-8px); }
+    40%{ transform:translateX(8px); }
+    60%{ transform:translateX(-6px); }
+    80%{ transform:translateX(6px); }
+  }
+
+  /* ---------- Menu ---------- */
+  .menu-row{
+    display:flex; gap:clamp(1.6rem, 5vw, 4.2rem);
+    margin-top:1rem;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .menu-card{
+    background:none;border:none;cursor:pointer;color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; gap:.9rem;
+    width:150px;
+  }
+  .menu-icon{
+    width:96px;height:96px;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .25s ease;
+  }
+  .menu-card:hover .menu-icon{ transform:translateY(-6px) scale(1.05); }
+  .menu-icon svg{ width:100%; height:100%; }
+  .menu-card .label{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--rose-300);
+  }
+
+  /* ---------- Sub pages ---------- */
+  .back-btn{
+    position:absolute;
+    bottom:6vh; left:50%; transform:translateX(-50%);
+    width:44px;height:44px;border-radius:50%;
+    background:rgba(230,169,179,.85);
+    border:none; cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--wine-950);
+    font-size:1.1rem;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .back-btn:hover{ background:var(--rose-300); transform:translateX(-50%) scale(1.06); }
+
+  /* letter */
+  .letter-wrap{
+    max-width:640px;
+    max-height:62vh;
+    overflow-y:auto;
+    padding:0 .5rem 1rem;
+    font-size:clamp(1rem, 1.6vw, 1.18rem);
+    line-height:1.85;
+    text-align:left;
+  }
+  .letter-wrap p{ margin:0 0 1.2rem; }
+  .letter-wrap p:first-of-type::first-letter{
+    font-family:'Alex Brush', cursive;
+    font-size:2.6rem;
+    color:var(--gold);
+    margin-right:.15rem;
+    float:left;
+    line-height:.8;
+  }
+  .letter-wrap::-webkit-scrollbar{ width:5px; }
+  .letter-wrap::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.25); border-radius:4px; }
+  .signature{ font-family:'Alex Brush', cursive; font-size:1.8rem; color:var(--gold); }
+
+  /* gallery */
+  .gallery{
+    display:flex; gap:1.4rem; flex-wrap:wrap; justify-content:center;
+    max-width:820px; max-height:64vh; overflow-y:auto; padding:1rem;
+  }
+  .polaroid{
+    background:#fbf1ea;
+    padding:10px 10px 26px;
+    border-radius:4px;
+    box-shadow:0 12px 24px rgba(0,0,0,.35);
+    width:150px;
+    transform:rotate(var(--tilt,0deg));
+    transition:transform .2s ease;
+  }
+  .polaroid:hover{ transform:rotate(0deg) translateY(-4px) scale(1.03); }
+  .polaroid .frame{
+    width:100%; aspect-ratio:1/1;
+    border-radius:2px;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(60,18,27,.35);
+    font-size:1.6rem;
+    /* EDIT ME: replace each .frame with <img src="your-photo.jpg"> for real photos */
+  }
+  .polaroid .cap{
+    display:block; text-align:center; margin-top:8px;
+    font-family:'Cormorant Garamond', serif; font-style:italic;
+    color:var(--wine-950); font-size:.85rem;
+  }
+
+  /* song */
+  .song-wrap{ display:flex; align-items:center; gap:1.8rem; flex-wrap:wrap; justify-content:center; max-width:720px; }
+  .vinyl{
+    width:150px;height:150px; border-radius:50%;
+    background:repeating-radial-gradient(circle at center, #111 0 3px, #1c1c1c 3px 6px);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+    animation:spin 6s linear infinite;
+    flex-shrink:0;
+  }
+  .vinyl::after{
+    content:"";
+    width:46px;height:46px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:inset 0 0 0 6px #1c1c1c;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .song-card{
+    background:var(--cream); color:var(--wine-950);
+    border-radius:14px; overflow:hidden;
+    width:min(88vw, 380px);
+    box-shadow:var(--shadow);
+    text-align:left;
+  }
+  .song-card .yt{ position:relative; width:100%; aspect-ratio:16/9; background:#000; }
+  .song-card .yt iframe{ width:100%; height:100%; border:0; display:block; }
+  .song-meta{ padding:.7rem 1rem .9rem; }
+  .song-meta .name{ font-family:'Marcellus', serif; font-size:.85rem; }
+  .song-meta a{
+    display:inline-block; margin-top:.5rem;
+    font-family:'Marcellus', serif; font-size:.68rem; letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#fff; background:var(--wine-800);
+    padding:.45rem .8rem; border-radius:999px; text-decoration:none;
+  }
+
+  @media (max-width:520px){
+    .menu-row{ gap:1.6rem; }
+    .menu-card{ width:110px; }
+    .menu-icon{ width:76px;height:76px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="bg-photo"></div>
+  <div class="petals" id="petals"></div>
+
+  <!-- ============ SCREEN 1 : LANDING ============ -->
+  <section class="screen active" id="screen-landing">
+    <h1 class="title script">Happy Monthsary,<br>My Love!</h1>
+    <p class="subtitle">Another Month Down, A Lifetime To Go</p>
+
+    <div class="mascot">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="66" r="42" fill="#fbeaea"/>
+        <circle cx="30" cy="40" r="14" fill="#fbeaea"/>
+        <circle cx="90" cy="40" r="14" fill="#fbeaea"/>
+        <circle cx="30" cy="40" r="7" fill="#f3c9cf"/>
+        <circle cx="90" cy="40" r="7" fill="#f3c9cf"/>
+        <circle cx="42" cy="64" r="4.5" fill="#3c121b"/>
+        <circle cx="78" cy="64" r="4.5" fill="#3c121b"/>
+        <circle cx="60" cy="76" r="2.6" fill="#c96a78"/>
+        <circle cx="26" cy="78" r="9" fill="#f3c9cf" opacity=".8"/>
+        <circle cx="94" cy="78" r="9" fill="#f3c9cf" opacity=".8"/>
+      </svg>
+    </div>
+
+    <button class="tap-btn" id="btn-enter">
+      <span class="ring">&#10084;</span>
+      Tap here
+    </button>
+  </section>
+
+  <!-- ============ SCREEN 2 : LOCK ============ -->
+  <section class="screen" id="screen-lock">
+    <h1 class="title script" style="font-size:clamp(1.9rem,4.6vw,3rem)">Happy Monthsary,<br>My Love!</h1>
+    <p class="subtitle">Enter our monthsary date</p>
+
+    <div class="lock-card">
+      <div class="lock-display">
+        <input type="text" id="lock-input" placeholder="MM · DD" readonly>
+        <button class="lock-go" id="lock-submit">&#8250;</button>
+      </div>
+      <div class="keypad" id="keypad"></div>
+      <div class="lock-hint">Hint: the day we became official &#8226; MMDD</div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3 : MENU ============ -->
+  <section class="screen" id="screen-menu">
+    <h1 class="title script">Happy Monthsary,<br>My Love!</h1>
+    <p class="subtitle">Another Month Down, A Lifetime To Go</p>
+
+    <div class="menu-row">
+      <button class="menu-card" data-target="screen-gallery">
+        <span class="menu-icon">
+          <svg viewBox="0 0 100 100"><g fill="#e7a5b0"><path d="M50 82 C20 62 8 46 8 30 C8 16 20 8 32 12 C40 15 46 22 50 28 C54 22 60 15 68 12 C80 8 92 16 92 30 C92 46 80 62 50 82Z"/></g></svg>
+        </span>
+        <span class="label">Flowers for you</span>
+      </button>
+
+      <button class="menu-card" data-target="screen-letter">
+        <span class="menu-icon">
+          <svg viewBox="0 0 100 100">
+            <rect x="10" y="28" width="80" height="56" rx="4" fill="#f3e3da"/>
+            <path d="M10 30 L50 62 L90 30" fill="none" stroke="#c96a78" stroke-width="3"/>
+            <path d="M42 68 c4 -6 12 -6 16 0 c4 6 -4 12 -8 16 c-4 -4 -12 -10 -8 -16Z" fill="#c96a78"/>
+          </svg>
+        </span>
+        <span class="label">My love letter</span>
+      </button>
+
+      <button class="menu-card" data-target="screen-song">
+        <span class="menu-icon">
+          <svg viewBox="0 0 100 100">
+            <circle cx="42" cy="66" r="26" fill="#f3e3da"/>
+            <circle cx="42" cy="66" r="4" fill="#3c121b"/>
+            <rect x="60" y="14" width="4" height="46" fill="#3c121b"/>
+            <path d="M64 14 C80 12 88 24 84 34 C80 30 70 30 64 34Z" fill="#3c121b"/>
+          </svg>
+        </span>
+        <span class="label">A song for you</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 4 : GALLERY / FLOWERS ============ -->
+  <section class="screen" id="screen-gallery">
+    <h1 class="title script" style="font-size:clamp(1.7rem,4vw,2.6rem)">A few of my favorite moments</h1>
+    <div class="gallery" id="gallery">
+      <!-- EDIT ME: give each polaroid a caption, and swap the .frame div for
+           <div class="frame"><img src="photo1.jpg" style="width:100%;height:100%;object-fit:cover"></div> -->
+    </div>
+    <button class="back-btn" data-target="screen-menu">&#8249;</button>
+  </section>
+
+  <!-- ============ SCREEN 5 : LETTER ============ -->
+  <section class="screen" id="screen-letter">
+    <h1 class="title script" style="font-size:clamp(1.7rem,4vw,2.6rem)">My Love Letter To You</h1>
+    <div class="letter-wrap" id="letter-body">
+      <!-- EDIT ME: paragraphs are filled in by JS from CONFIG.letter below -->
+    </div>
+    <button class="back-btn" data-target="screen-menu">&#8249;</button>
+  </section>
+
+  <!-- ============ SCREEN 6 : SONG ============ -->
+  <section class="screen" id="screen-song">
+    <h1 class="title script" style="font-size:clamp(1.7rem,4vw,2.6rem)">This song is for you, my love</h1>
+    <div class="song-wrap">
+      <div class="vinyl"></div>
+      <div class="song-card">
+        <div class="yt">
+          <video controls preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <source src="music.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="song-meta">
+          <div class="name">Risk It All  &mdash; Bruno Mars</div>
+        </div>
+      </div>
+    </div>
+    <button class="back-btn" data-target="screen-menu">&#8249;</button>
+  </section>
+
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG — the handful of things you'll actually want to personalize
+   ===================================================================== */
+const CONFIG = {
+  passcode: "0717",           // EDIT ME: your monthsary date, digits only e.g. "0214"
+  letter: [                   // EDIT ME: your own words, one array item per paragraph
+    `Happy 1 year and 1 month, babyyy kooo! 🥹❤️
+
+I still remember exactly how it felt the day this all started, and somehow, every month, it manages to feel new all over again. Every memory we've made, every laugh we've shared, every challenge we've faced together has only made me love you even more. Time keeps passing, but my feelings for you never change—they just grow stronger with each passing day.
+
+I love you so muchhh, babyy. Thank you for everything. Walang nagbago sa nararamdaman ko—mas lalo lang kitang minamahal araw-araw. Thank you for choosing me, for loving me, and for staying by my side through everything. You make even the ordinary days feel so special just because you're in them. I'm so grateful that I get to call you mine. `,
+    `Always remember, babyy, hindi ka na nag-iisa. Kakampi mo ako palagi, hindi mo ako kalaban. Lagi akong nandito para sa'yo, sa lahat ng bagay. Kapag napapagod ka, sasamahan kita. Kapag nalulungkot ka, yayakapin kita. At kapag feeling mo wala kang kakampi, tandaan mo na nandito lang ako, always.
+
+Sobrang proud ako sa'yo, kahit maliit man o malaking achievement, proud na proud ako sa lahat ng ginagawa mo. At sobrang proud din ako na ako ang boyfriend mo. Ikaw ang pinakamamahal ko at lagi kitang ipagmamalaki. Susuportahan kita palagi, lalo na sa pag-aaral mo. Ang galing-galing mo, babyy, at alam kong maaabot mo lahat ng pangarap mo. Kapag kailangan mo ng tulong, nandito lang ako lagi.`,
+
+    `Sobrang mahal na mahal kita, babyy. Ang bilis ng panahon—1 year and 1 month na tayo. Ang dami na nating pinagdaanan at nalagpasan nang magkasama. Thank you for never giving up on us and for always choosing to stay. Every day, you give me another reason to love you even more, and I promise that I'll keep choosing you for the rest of my life.
+
+Sana dumating ang araw na sinusundo na kita hindi lang para sa date, kundi para ihatid ka na sa altar. Papakasalan kita, babyy. I can't wait for the day I finally get to call you my wife. Until then, I'll keep loving you, supporting you, protecting you, and reminding you every single day how precious you are to me.
+
+Always remember this, Denden ko: mahal na mahal kita. Thank you for staying, for loving me, and for choosing me every single day. I'm beyond thankful that God brought you into my life. You are my favorite person, my safe place, my happiness, and my greatest blessing.
+
+I love you so, so much, babyyy. Happy 1 year and 1 month ulit. Here's to many more months, more years, more memories, and one day... forever together. 🤍💍❤️.`,
+  ],
+  signature: "Yours, always.",
+  gallery: [
+    { caption: "flowers for you",   src: "herophoto.jpg" },
+    { caption: "date night",        src: "photo9.jpg" },
+    { caption: "festival nights",   src: "photo2.jpg" },
+    { caption: "being silly",       src: "photo6.jpeg" },
+    { caption: "that parade",       src: "photo4.jpg" },
+    { caption: "boba dates",        src: "photo5.jpg" },
+    { caption: "just us two",       src: "photo7 .jpeg" },
+    { caption: "church day",        src: "photo8.jpg" },
+  ],
+};
+
+/* ---------- petals ---------- */
+const petalEmojis = ["\u2764\ufe0f","\ud83c\udf38","\u2728"];
+const petalHost = document.getElementById('petals');
+for(let i=0;i<22;i++){
+  const p = document.createElement('span');
+  p.className='petal';
+  p.textContent = petalEmojis[i % petalEmojis.length];
+  p.style.left = Math.random()*100+'%';
+  p.style.setProperty('--drift', (Math.random()*80-40)+'px');
+  p.style.animationDuration = (9+Math.random()*10)+'s';
+  p.style.animationDelay = (Math.random()*10)+'s';
+  p.style.fontSize = (12+Math.random()*10)+'px';
+  petalHost.appendChild(p);
+}
+
+/* ---------- screen switching ---------- */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+document.getElementById('btn-enter').addEventListener('click', ()=>showScreen('screen-lock'));
+document.querySelectorAll('[data-target]').forEach(el=>{
+  el.addEventListener('click', ()=>showScreen(el.dataset.target));
+});
+
+/* ---------- keypad / lock ---------- */
+const keypad = document.getElementById('keypad');
+const lockInput = document.getElementById('lock-input');
+const heartPath = "M50 90 C15 65 2 44 2 27 C2 10 16 0 30 4 C40 7 46 15 50 22 C54 15 60 7 70 4 C84 0 98 10 98 27 C98 44 85 65 50 90Z";
+["1","2","3","4","5","6","7","8","9","0"].forEach((n,idx)=>{
+  const btn = document.createElement('button');
+  btn.className = 'heart-key' + (n==="0" ? " zero" : "");
+  btn.innerHTML = `<svg viewBox="0 0 100 90"><path d="${heartPath}" fill="#c02f3c"></path></svg><span>${n}</span>`;
+  btn.addEventListener('click', ()=>{
+    if(lockInput.value.length < 4){ lockInput.value += n; }
+  });
+  keypad.appendChild(btn);
+});
+
+document.getElementById('lock-submit').addEventListener('click', tryUnlock);
+function tryUnlock(){
+  if(lockInput.value === CONFIG.passcode){
+    showScreen('screen-menu');
+    lockInput.value = "";
+  } else {
+    const card = document.querySelector('.lock-card');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    lockInput.value = "";
+  }
+}
+
+/* ---------- fill letter ---------- */
+const letterBody = document.getElementById('letter-body');
+CONFIG.letter.forEach(par=>{
+  const p = document.createElement('p');
+  p.textContent = par;
+  letterBody.appendChild(p);
+});
+const sig = document.createElement('p');
+sig.innerHTML = `<span class="signature">${CONFIG.signature}</span>`;
+letterBody.appendChild(sig);
+
+/* ---------- fill gallery ---------- */
+const galleryHost = document.getElementById('gallery');
+CONFIG.gallery.forEach((g,i)=>{
+  const div = document.createElement('div');
+  div.className = 'polaroid';
+  div.style.setProperty('--tilt', ((i%2===0?-1:1) * (3+Math.random()*4))+'deg');
+  const frameContent = g.src
+    ? `<img src="${g.src}" alt="${g.caption}" style="width:100%;height:100%;object-fit:cover;border-radius:2px">`
+    : '&#10084;';
+  div.innerHTML = `<div class="frame">${frameContent}</div><span class="cap">${g.caption}</span>`;
+  galleryHost.appendChild(div);
+});
+</script>
+</body>
+</html>
